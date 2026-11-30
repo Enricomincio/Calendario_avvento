@@ -1835,10 +1835,9 @@
         quoteBox.textContent = "";
       }
 
-      // 2A. Foto Polaroid (solo per i ricordi fotografici)
+      // 2A. Foto Polaroid (supporta sia singola foto che galleria di più foto)
       const polaroidWrap = document.getElementById("modal-polaroid-wrapper");
-      const polaroidImg = document.getElementById("modal-polaroid-img");
-      setImageWithFallback(polaroidImg, polaroidWrap, content.fotoUrl || "");
+      renderPolaroidGallery(polaroidWrap, content.fotoUrl);
 
       // 2B. Immagine traccia Spotify AL CENTRO (solo per le canzoni)
       const spotifyWrap = document.getElementById("modal-spotify-wrapper");
