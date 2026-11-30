@@ -1900,6 +1900,14 @@
 
       function openBdayDoor() {
         if (doorBusy) return;
+        if (!isDayUnlocked(25)) {
+          doorBday.classList.remove("animate-shake");
+          void doorBday.offsetWidth;
+          doorBday.classList.add("animate-shake");
+          playChime("locked");
+          showToast("Questa porta si apre dal 25 dicembre! 🔒");
+          return;
+        }
         doorBusy = true;
         playChime("birthday");
         doorBday.classList.add("is-open");
