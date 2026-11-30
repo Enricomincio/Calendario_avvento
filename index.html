@@ -888,7 +888,7 @@
           🚪 Porta 1
         </button>
 
-        <!-- INIZIO ZONA TEST - ELIMINA PRIMA DEL 1 DICEMBRE -->
+        <!-- INIZIO ZONA TEST - ELIMINA PRIMA DEL 1 DICEMBRE 
         <button
           type="button"
           class="preview-toggle-trigger px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-[#d4af37]/35 text-[#f3dc92] font-medium transition"
@@ -1460,7 +1460,8 @@
     const STORAGE_KEY_OPENED = "avvento_romantico_27_opened_v2";
     let openedDays = new Set();
     // Supporta anche il parametro URL ?test=1 oltre al pulsante nella zona test
-    let previewMode = new URLSearchParams(window.location.search).get("test") === "1";
+    // let previewMode = new URLSearchParams(window.location.search).get("test") === "1";
+    let previewMode = false;
     let soundEnabled = false;
     let audioCtx = null;
     let toastTimeout = null;
