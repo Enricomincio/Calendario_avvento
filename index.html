@@ -1538,6 +1538,38 @@
 
       imgEl.src = candidates[0];
     }
+    /**
+     * Mostra una o più foto ricordo in cornice Polaroid (supporta sia stringa singola che array)
+     */
+    function renderPolaroidGallery(wrapperEl, fotoData) {
+      wrapperEl.innerHTML = "";
+      const list = Array.isArray(fotoData)
+        ? fotoData.filter((f) => typeof f === "string" && f.trim() !== "")
+        : typeof fotoData === "string" && fotoData.trim() !== ""
+        ? [fotoData.trim()]
+        : [];
+
+      if (list.length === 0) {
+        wrapperEl.classList.add("hidden");
+        return;
+      }
+
+      wrapperEl.classList.remove("hidden");
+      list.forEach((filename, idx) => {
+        const figure = document.createElement("figure");
+        figure.className = "polaroid-frame";
+        if (idx % 2 === 1) {
+          figure.style.transform = "rotate(1.2deg)";
+        }
+
+        const img = document.createElement("img");
+        img.alt = `Un nostro ricordo insieme (${idx + 1})`;
+        figure.appendChild(img);
+        wrapperEl.appendChild(figure);
+
+        setImageWithFallback(img, figure, filename);
+      });
+    }
 
     /**
      * Cambio pagina atomico e pulito tra le 4 viste:
